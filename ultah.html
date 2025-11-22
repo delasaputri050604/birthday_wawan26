@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kejutan Spesial</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0a3d62, #1e6091, #168aad);
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* Efek ketik */
+    .typewriter {
+        font-size: 26px;
+        max-width: 90%;
+        width: 620px;
+        white-space: pre-line;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tombol */
+    .btn-next {
+        margin-top: 40px;
+        background: rgba(255,255,255,0.18);
+        backdrop-filter: blur(7px);
+        padding: 16px 40px;
+        border-radius: 15px;
+        border: 2px solid rgba(255,255,255,0.35);
+        font-size: 22px;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.35s;
+        text-decoration: none;
+    }
+
+    .btn-next:hover {
+        transform: scale(1.07);
+        background: rgba(255,255,255,0.28);
+    }
+
+    /* Lingkaran hias */
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.12);
+        animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-22px); }
+    }
+
+    .c1 { width: 120px; height: 120px; top: 10%; left: 15%; animation-duration: 7s; }
+    .c2 { width: 80px; height: 80px; top: 70%; right: 10%; animation-duration: 5s; }
+    .c3 { width: 150px; height: 150px; bottom: 8%; left: 5%; animation-duration: 9s; }
+
+</style>
+</head>
+<body>
+
+<div class="typewriter" id="msg"></div>
+
+<a href="ultah2.html" class="btn-next">Lanjutkan</a>
+
+<!-- Hiasan -->
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<script>
+const text = 
+`Sebelum kamu lanjut...
+
+aku ga tau gimana cara mulai, jadi langsung aja.
+
+
+ada hal kecil yang ingin aku bagikan.`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("msg").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+
+setTimeout(typeWriter, 600);
+</script>
+
+</body>
+</html>

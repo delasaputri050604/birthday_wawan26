@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kado Kejutan!</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #0d47a1, #1565c0, #1e88e5);
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+
+    .gift-area {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 120px;
+        position: absolute;
+        bottom: 5px;
+    }
+
+    .gift-box {
+        width: 220px;
+        height: 220px;
+        position: relative;
+        cursor: pointer;
+        animation: shake 1.2s infinite ease-in-out;
+    }
+
+    .box {
+        width: 100%;
+        height: 100%;
+        background: #e53935;
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.4);
+        position: absolute;
+    }
+
+    .lid {
+        width: 240px;
+        height: 60px;
+        background: #b71c1c;
+        position: absolute;
+        top: -50px;
+        left: -10px;
+        border-radius: 10px;
+        transition: 0.4s;
+    }
+
+    .ribbon {
+        position: absolute;
+        background: gold;
+        width: 30px;
+        height: 220px;
+        left: 95px;
+        top: 0;
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(2deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(-2deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    .boom {
+        position: fixed;
+        top: 40%;
+        left: 40%;
+        transform: translate(-50%, -50%) scale(0.5);
+        font-size: 110px;
+        font-weight: 900;
+        color: yellow;
+        text-shadow: 0 0 30px red;
+        opacity: 0;
+        transition: 0.12s;
+        z-index: 10;
+    }
+
+    .ticket {
+        width: 320px;
+        background: white;
+        color: #0d47a1;
+        border-radius: 5px;
+        padding: 1px;
+        position: absolute;
+        left: 50%;
+        top: 55%;
+        transform: translate(-50%, 150px) scale(0.3);
+        opacity: 0;
+        transition: 0.9s ease;
+        text-align: left;
+        box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+
+    .ticket.show {
+        opacity: 1;
+        top: 0%;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    .ticket-title {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+
+    .ticket-line {
+        width: 100%;
+        height: 2px;
+        background: #0d47a1;
+        margin: 12px 0;
+    }
+
+    .confetti {
+        position: fixed;
+        width: 10px;
+        height: 10px;
+        top: -20px;
+        animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(0) rotate(0); }
+        to { transform: translateY(900px) rotate(360deg); }
+    }
+
+    .btn-send {
+        margin-top: 10px;
+        padding: 10px;
+        width: 100%;
+        border: none;
+        background: #0d47a1;
+        color: white;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* Efek tutup kado jatuh ke samping */
+    .lid.fall {
+        transform: rotate(80deg) translate(120px, -40px) !important;
+        transition: 0.6s ease-out;
+    }
+</style>
+</head>
+<body>
+
+<h1>Klik Kadonya! 🎁</h1>
+
+<div class="boom" id="boom">BOOM!! 🎉</div>
+
+<div id="ticket" class="ticket">
+    <div class="ticket-title">🎫 EXCLUSIVE PASS</div>
+    <div class="ticket-line"></div>
+    <div class="ticket-desc">
+        Note<br><b>minta no rekening sebagai kado 🎁</b>
+
+        <input type="text" id="rekening" placeholder="Kirimkan melalui email dibawah..."
+        style="width:100%; box-sizing:border-box; padding:10px; border-radius:8px; border:2px solid #0d47a1; margin-top:12px; font-size:15px;">
+
+        <button class="btn-send" onclick="kirimWA()">Email: delagamesx@gmail.com </button>
+        <button class="btn-send" onclick="kirimEmail()">Tiket berakhir tgl 24 November 2025 </button>
+    </div>
+</div>
+
+<div class="gift-area">
+    <div class="gift-box" id="gift">
+        <div class="lid" id="lid"></div>
+        <div class="box"></div>
+        <div class="ribbon"></div>
+    </div>
+</div>
+
+<script>
+const gift = document.getElementById("gift");
+const lid = document.getElementById("lid");
+const boom = document.getElementById("boom");
+const ticket = document.getElementById("ticket");
+
+gift.addEventListener("click", () => {
+    boom.style.opacity = 1;
+    boom.style.transform = "translate(-50%, -50%) scale(1.25)";
+    setTimeout(() => boom.style.opacity = 0, 260);
+
+    // tutup jatuh ke samping
+    lid.classList.add("fall");
+
+    setTimeout(() => {
+        ticket.classList.add("show");
+    }, 500);
+
+    for (let i = 0; i < 40; i++) {
+        let conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+        conf.style.animationDuration = (Math.random()*2 + 2) + "s";
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 5000);
+    }
+});
+
+function kirimWA() {
+    let isi = document.getElementById("rekening").value;
+
+    if (!isi.trim()) {
+        alert("Isi dulu yaa bro");
+        return;
+    }
+
+    let nomor = "6282137603545";
+    let pesan = "ini catatan kado dari aku:%0A%0A" + encodeURIComponent(isi);
+
+    window.location.href = `https://api.whatsapp.com/send?phone=${nomor}&text=${pesan}`;
+}
+
+function kirimEmail() {
+    let isi = document.getElementById("rekening").value;
+
+    if (!isi.trim()) {
+        alert("Isi dulu yaa bro");
+        return;
+    }
+
+    let email = "delagamesx@gmail.com";
+    let subject = encodeURIComponent("Catatan Kado dari Aku");
+    let body = encodeURIComponent(isi);
+
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>
